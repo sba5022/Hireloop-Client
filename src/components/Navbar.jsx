@@ -1,8 +1,20 @@
 "use client";
 
+import { Button } from "@heroui/react";
 import Link from "next/link";
-
+import { useState } from "react";
+import { authClient } from "@/lib/auth-client"
 const Navbar = () => {
+  const {
+    data: session,
+    isPending,
+  } = authClient.useSession();
+  console.log("session",session);
+  const user = session?.user;
+  const handleSignOut = async () => {
+    await  authClient.signOut();
+  }
+
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-base-300 bg-base-100/90 backdrop-blur-lg">
       <div className="max-w-7xl mx-auto px-4">
@@ -57,20 +69,35 @@ const Navbar = () => {
           {/* RIGHT — Auth buttons */}
           <div className="flex justify-end items-center gap-3">
 
+            {user?
+            <>
+            {user.name}
+            <Button
+            onClick={handleSignOut}
+            variant="ghost">sign out</Button>
+            </>
+            :
+            <>
             <Link
-              href="/signin"
+              href="/login"
               className="hidden sm:block font-semibold px-3 py-2 rounded-lg hover:bg-base-200 hover:text-indigo-600 transition"
             >
               Sign In
             </Link>
+            </>}
 
-            <Link
-              href="/get-started"
+            {/* <Link
+              href="/register"
+              className="btn text-white border-none  hover:bg-base-200 hover:text-indigo-600  rounded-lg px-5"
+            >
+              signup
+            </Link> */}
+<Link
+              href="/register"
               className="btn bg-indigo-600 hover:bg-indigo-700 text-white border-none rounded-lg px-5"
             >
-              Get Started
+           Get Started
             </Link>
-
             {/* Mobile menu */}
             <div className="dropdown dropdown-end md:hidden">
 
