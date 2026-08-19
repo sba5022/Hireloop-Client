@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Card, Input, Button } from "@heroui/react";
 import { FcGoogle } from "react-icons/fc";
-import { authClient } from "@/lib/auth-client";
-
+import { authClient, signUp } from "@/lib/auth-client";
+import { Description, Label, Radio, RadioGroup } from "@heroui/react";
 export default function SignupPage() {
   const router = useRouter();
 
@@ -45,10 +45,11 @@ export default function SignupPage() {
     }
 
     try {
-      const { data, error } = await authClient.signUp.email({
+      const { data, error } = await signUp.email({
         name,
         email,
         password,
+        role
       });
 
       if (error) {
@@ -123,7 +124,7 @@ export default function SignupPage() {
             variant="bordered"
             isRequired
           />
-
+         
           <Input
             name="password"
             type="password"
@@ -139,7 +140,32 @@ export default function SignupPage() {
             <p>• At least one lowercase letter</p>
             <p>• At least 6 characters</p>
           </div>
+ <div className="flex flex-col gap-4">
 
+            <RadioGroup  defaultValue="Seeker" name="plan-orientation"
+            onChange={(value) => setRole(value)}
+            orientation="horizontal">
+              <Radio value="job">
+                <Radio.Content>
+                  <Radio.Control>
+                    <Radio.Indicator />
+                  </Radio.Control>
+                  Job
+                </Radio.Content>
+                <Description>For side projects</Description>
+              </Radio>
+              <Radio selected value="Seeker">
+                <Radio.Content>
+                  <Radio.Control >
+                    <Radio.Indicator />
+                  </Radio.Control>
+                  Seeker
+                </Radio.Content>
+                <Description>Advanced reporting</Description>
+              </Radio>
+
+            </RadioGroup>
+          </div>
           {error && (
             <div className="bg-red-950 border border-red-800 rounded-lg p-3">
               <p className="text-red-400 text-sm">
